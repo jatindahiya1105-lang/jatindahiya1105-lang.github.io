@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Jatin Dahiya | Bioinformatics</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;--navy2:#0f2040;--navy3:#152850;
+  --teal:#1ab89a;--teal2:#0f8c74;--teal3:#d0f5ee;
+  --cyan:#3ad6e0;--text:#e8edf5;--muted:#8a9bb8;
+  --card:#1a2d4a;--border:#1e3a5a;--accent:#4fc3f7;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;font-size:16px}
+
+nav{position:fixed;top:0;width:100%;background:rgba(10,22,40,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:100;padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-size:1.1rem;font-weight:600;color:var(--teal);letter-spacing:0.5px}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.875rem;letter-spacing:0.3px;transition:color 0.2s}
+.nav-links a:hover{color:var(--teal)}
+
+section{max-width:1100px;margin:0 auto;padding:6rem 2rem 4rem}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:80px}
+.hero-content{flex:1}
+.hero-tag{display:inline-block;background:rgba(26,184,154,0.12);color:var(--teal);border:1px solid rgba(26,184,154,0.3);padding:4px 14px;border-radius:20px;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem}
+h1.hero-name{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;letter-spacing:-1px;line-height:1.1;margin-bottom:0.5rem;color:#fff}
+.hero-title{font-size:1.25rem;color:var(--teal);font-weight:400;margin-bottom:1.5rem}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:560px;margin-bottom:2rem;line-height:1.8}
+.hero-badges{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.badge-gate{background:linear-gradient(135deg,rgba(26,184,154,0.15),rgba(74,195,247,0.15));border:1px solid var(--teal2);color:var(--teal3);padding:8px 18px;border-radius:8px;font-size:0.875rem;font-weight:500}
+.hero-links{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:8px;font-size:0.9rem;text-decoration:none;transition:all 0.2s;font-weight:500}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal2);transform:translateY(-1px)}
+.btn-outline{border:1px solid var(--border);color:var(--muted)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+.hero-dna{position:absolute;right:5%;top:50%;transform:translateY(-50%);opacity:0.07;font-size:8rem;letter-spacing:-0.5rem;font-family:monospace;writing-mode:vertical-lr;pointer-events:none;color:var(--teal)}
+
+/* Section titles */
+.section-header{margin-bottom:3rem;text-align:center}
+.section-tag{display:inline-block;color:var(--teal);font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem}
+.section-title{font-size:2rem;font-weight:600;color:#fff}
+.section-line{width:48px;height:2px;background:var(--teal);margin:1rem auto 0;border-radius:2px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem}
+.about-text p:last-child{margin-bottom:0}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center}
+.stat-num{font-size:2rem;font-weight:700;color:var(--teal)}
+.stat-label{font-size:0.8rem;color:var(--muted);margin-top:4px}
+
+/* Interests */
+#interests{background:var(--navy2)}
+.interest-chips{display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;max-width:800px;margin:0 auto}
+.chip{background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:25px;font-size:0.9rem;transition:all 0.2s}
+.chip:hover{border-color:var(--teal);color:var(--teal);background:rgba(26,184,154,0.08)}
+.chip i{margin-right:6px;color:var(--teal);font-size:14px}
+
+/* Education */
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:800px;margin:0 auto 1.5rem}
+.edu-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+.edu-degree{font-size:1.1rem;font-weight:600;color:#fff}
+.edu-school{color:var(--teal);font-size:0.95rem;margin-top:4px}
+.edu-meta{text-align:right}
+.edu-cgpa{font-size:1.5rem;font-weight:700;color:var(--teal)}
+.edu-date{font-size:0.8rem;color:var(--muted);margin-top:4px}
+.gate-banner{background:linear-gradient(135deg,rgba(26,184,154,0.1),rgba(74,195,247,0.08));border:1px solid rgba(26,184,154,0.25);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;max-width:800px;margin:0 auto}
+.gate-icon{width:48px;height:48px;background:rgba(26,184,154,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1.5rem;flex-shrink:0}
+.gate-info .gate-title{font-weight:600;color:#fff}
+.gate-info .gate-sub{font-size:0.875rem;color:var(--muted)}
+.tag-list{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem}
+.tag{background:rgba(26,184,154,0.08);color:var(--teal);font-size:0.78rem;padding:3px 10px;border-radius:4px}
+
+/* Experience */
+#experience{background:var(--navy2)}
+.timeline{max-width:800px;margin:0 auto;position:relative}
+.timeline::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-item{padding-left:70px;position:relative;margin-bottom:2.5rem}
+.tl-dot{position:absolute;left:12px;top:6px;width:24px;height:24px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.tl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem}
+.tl-role{font-weight:600;color:#fff;font-size:1rem}
+.tl-org{color:var(--teal);font-size:0.875rem}
+.tl-date{font-size:0.8rem;color:var(--muted);background:rgba(255,255,255,0.05);padding:3px 10px;border-radius:4px}
+.tl-bullets{padding-left:1.25rem}
+.tl-bullets li{color:var(--muted);font-size:0.9rem;margin-bottom:6px;line-height:1.6}
+.tl-bullets li::marker{color:var(--teal)}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:all 0.25s;display:flex;flex-direction:column}
+.proj-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.proj-icon{width:48px;height:48px;background:rgba(26,184,154,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1.4rem;margin-bottom:1rem}
+.proj-title{font-weight:600;color:#fff;font-size:1.05rem;margin-bottom:0.5rem}
+.proj-desc{color:var(--muted);font-size:0.9rem;line-height:1.7;flex:1;margin-bottom:1rem}
+.proj-tools{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem}
+.tool-tag{background:rgba(74,195,247,0.08);color:var(--accent);font-size:0.75rem;padding:3px 9px;border-radius:4px;border:1px solid rgba(74,195,247,0.15)}
+.proj-link{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-size:0.875rem;text-decoration:none;font-weight:500}
+.proj-link:hover{text-decoration:underline}
+
+/* Skills */
+#skills{background:var(--navy2)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.skill-group-title{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff;margin-bottom:1rem;font-size:0.95rem}
+.skill-group-title i{color:var(--teal);font-size:1.1rem}
+.skill-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--muted);font-size:0.875rem}
+.skill-item:last-child{border-bottom:none}
+.skill-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;flex-shrink:0}
+
+/* Certifications */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:12px;transition:border-color 0.2s}
+.cert-card:hover{border-color:var(--teal)}
+.cert-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cert-jhu{background:rgba(63,140,200,0.15);color:#4fc3f7}
+.cert-stanford{background:rgba(200,63,63,0.15);color:#f07070}
+.cert-dlai{background:rgba(26,184,154,0.15);color:var(--teal)}
+.cert-title{font-weight:500;color:#fff;font-size:0.9rem;line-height:1.4}
+.cert-issuer{font-size:0.78rem;color:var(--muted);margin-top:4px}
+
+/* Achievements */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.ach-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;border-left:3px solid var(--teal)}
+.ach-icon{color:var(--teal);font-size:1.5rem;margin-bottom:0.75rem}
+.ach-title{font-weight:600;color:#fff;margin-bottom:0.5rem}
+.ach-desc{color:var(--muted);font-size:0.875rem;line-height:1.7}
+
+/* Leadership */
+#leadership{background:var(--navy2)}
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.lead-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+.lead-icon{font-size:2rem;color:var(--teal);margin-bottom:0.75rem}
+.lead-title{font-weight:600;color:#fff;font-size:0.95rem;margin-bottom:0.5rem}
+.lead-desc{color:var(--muted);font-size:0.82rem;line-height:1.6}
+
+/* Contact */
+.contact-inner{max-width:640px;margin:0 auto;text-align:center}
+.contact-desc{color:var(--muted);margin-bottom:2.5rem;font-size:1rem}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+.contact-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:10px;text-decoration:none;font-size:0.95rem;font-weight:500;transition:all 0.2s;border:1px solid var(--border);color:var(--text)}
+.contact-btn:hover{border-color:var(--teal);color:var(--teal);background:rgba(26,184,154,0.06);transform:translateY(-2px)}
+.contact-btn i{font-size:1.1rem;color:var(--teal)}
+
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.8rem;border-top:1px solid var(--border)}
+
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr}
+  .hero-dna{display:none}
+  nav{padding:0 1rem}
+  section{padding:5rem 1.25rem 3rem}
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">JD</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" style="position:relative;overflow:hidden">
+  <div class="hero-content">
+    <div class="hero-tag">Bioinformatics · AI in Healthcare</div>
+    <h1 class="hero-name">Jatin Dahiya</h1>
+    <div class="hero-title">Computational Genomics Researcher</div>
+    <p class="hero-desc">Biotechnology undergraduate specialising in NGS variant analysis, genomic data processing, and deep learning for clinical diagnostics. Building at the intersection of biology and AI.</p>
+    <div class="hero-badges">
+      <div class="badge-gate">🏆 GATE BT 2026 — AIR 643</div>
+      <div class="badge-gate">🧬 NGS · CNN · Bioinformatics</div>
+    </div>
+    <div class="hero-links">
+      <a href="mailto:jatindahiya1105@gmail.com" class="btn btn-primary"><i class="ti ti-mail"></i> Get in Touch</a>
+      <a href="https://github.com/jatindahiya1105-lang" target="_blank" class="btn btn-outline"><i class="ti ti-brand-github"></i> GitHub</a>
+      <a href="https://linkedin.com/in/jatindahiya11" target="_blank" class="btn btn-outline"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-dna">ATCGATCGATCGATCGATCG</div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-tag">Profile</div>
+    <div class="section-title">About Me</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Biotechnology undergraduate (B.Tech, SRIMT Lucknow) with a deep passion for the computational side of biology. My work spans NGS variant analysis, bioinformatics pipelines, and deep learning applied to clinical imaging.</p>
+      <p>Trained in both computational (Python, bioinformatics pipelines) and wet laboratory techniques, I aim to bridge the gap between raw biological data and meaningful clinical insight.</p>
+      <p>GATE BT 2026 qualified with an All-India Rank of 643, I am actively seeking research collaborations and project studentships in computational genomics and AI-driven healthcare.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">8.5</div>
+        <div class="stat-label">CGPA / 10</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">643</div>
+        <div class="stat-label">GATE AIR 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">~98%</div>
+        <div class="stat-label">CNN Model Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interests -->
+<section id="interests" style="padding-top:5rem;padding-bottom:5rem">
+  <div class="section-header">
+    <div class="section-tag">Focus Areas</div>
+    <div class="section-title">Research Interests</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="interest-chips">
+    <div class="chip"><i class="ti ti-dna"></i>Computational Genomics</div>
+    <div class="chip"><i class="ti ti-microscope"></i>NGS & Variant Analysis</div>
+    <div class="chip"><i class="ti ti-chart-scatter"></i>Single-cell Transcriptomics</div>
+    <div class="chip"><i class="ti ti-brain"></i>Machine Learning for Diagnostics</div>
+    <div class="chip"><i class="ti ti-virus"></i>Cancer Genomics</div>
+    <div class="chip"><i class="ti ti-heart-rate-monitor"></i>AI in Healthcare</div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="section-header">
+    <div class="section-tag">Academic Background</div>
+    <div class="section-title">Education</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-card">
+    <div class="edu-header">
+      <div>
+        <div class="edu-degree">Bachelor of Technology — Biotechnology</div>
+        <div class="edu-school">SR Institute of Management and Technology, Lucknow</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">Affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU)</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-cgpa">8.5 / 10</div>
+        <div class="edu-date">Expected June 2027</div>
+      </div>
+    </div>
+    <div class="tag-list">
+      <span class="tag">Molecular Biology</span>
+      <span class="tag">Genetics</span>
+      <span class="tag">Bioinformatics</span>
+      <span class="tag">Genetic Engineering</span>
+      <span class="tag">Biochemistry</span>
+      <span class="tag">Immunology</span>
+      <span class="tag">Cell Biology</span>
+      <span class="tag">Bioprocess Technology</span>
+    </div>
+  </div>
+  <div class="gate-banner">
+    <div class="gate-icon">🏆</div>
+    <div class="gate-info">
+      <div class="gate-title">GATE BT 2026 — Qualified</div>
+      <div class="gate-sub">Score: 531 &nbsp;·&nbsp; All-India Rank: 643 (General Category) &nbsp;·&nbsp; Out of ~15,000 candidates</div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-header">
+    <div class="section-tag">Work & Research</div>
+    <div class="section-title">Experience</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"><i class="ti ti-robot" style="font-size:12px"></i></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">AI/ML Intern</div>
+            <div class="tl-org">IBM PBEL Virtual Internship — AI Track</div>
+          </div>
+          <div class="tl-date">Feb 2026 – Mar 2026</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Developed an end-to-end CNN-based lung cancer detection system (TensorFlow/Keras) on the IQ-OTH/NCCD CT scan dataset (1,190 images), achieving ~98% validation accuracy.</li>
+          <li>Designed custom CNN architecture with ImageDataGenerator preprocessing; evaluated performance via confusion matrix, accuracy, and loss curves.</li>
+          <li>Deployed an interactive Streamlit web application for real-time CT scan classification with confidence scores — live at <a href="https://lung-cancer-detection-cnn-jd.streamlit.app" target="_blank" style="color:var(--teal)">streamlit.app ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"><i class="ti ti-flask" style="font-size:12px"></i></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Undergraduate Laboratory Training</div>
+            <div class="tl-org">Department of Biotechnology, SRIMT</div>
+          </div>
+          <div class="tl-date">2022 – Present</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Performed gel electrophoresis for DNA/protein separation across multiple molecular biology practicals.</li>
+          <li>Executed column and paper chromatography techniques for biomolecule separation and purification.</li>
+          <li>Conducted mammalian cell culture using aseptic technique including subculturing and viability assessment.</li>
+          <li>Applied PCR for gene amplification; interpreted banding patterns for qualitative analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-tag">Portfolio</div>
+    <div class="section-title">Computational Projects</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-icon"><i class="ti ti-dna-2"></i></div>
+      <div class="proj-title">End-to-End NGS Variant Analysis Pipeline</div>
+      <div class="proj-desc">A complete variant discovery pipeline from raw FASTQ reads to annotated VCF output. Validated using the 1000 Genomes Project dataset with automated Python reporting for downstream clinical interpretation.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">FastQC</span><span class="tool-tag">BWA</span><span class="tool-tag">SAMtools</span><span class="tool-tag">bcftools</span><span class="tool-tag">ANNOVAR</span><span class="tool-tag">Python</span>
+      </div>
+      <a class="proj-link" href="https://github.com/jatindahiya1105-lang/End-to-End-NGS-Variant-Analysis-Pipeline" target="_blank"><i class="ti ti-brand-github"></i> View on GitHub</a>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon"><i class="ti ti-lungs"></i></div>
+      <div class="proj-title">AI-Based Lung Cancer Detection (CNN)</div>
+      <div class="proj-desc">CNN model for lung cancer detection from CT scans, trained on 1,190 images achieving ~98% accuracy. Deployed as a live Streamlit app for real-time CT scan classification with confidence scores.</div>
+      <div class="proj-tools">
+        <span class="tool-tag">TensorFlow</span><span class="tool-tag">Keras</span><span class="tool-tag">CNN</span><span class="tool-tag">Streamlit</span><span class="tool-tag">Python</span>
+      </div>
+      <a class="proj-link" href="https://lung-cancer-detection-cnn-jd.streamlit.app" target="_blank"><i class="ti ti-external-link"></i> Live Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">Toolkit</div>
+    <div class="section-title">Technical Skills</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-code"></i> Programming</div>
+      <div class="skill-item"><span class="skill-dot"></span>Python</div>
+      <div class="skill-item"><span class="skill-dot"></span>Bash / Linux</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-dna"></i> NGS & Bioinformatics</div>
+      <div class="skill-item"><span class="skill-dot"></span>FastQC · BWA · SAMtools</div>
+      <div class="skill-item"><span class="skill-dot"></span>bcftools · ANNOVAR</div>
+      <div class="skill-item"><span class="skill-dot"></span>BLAST · NCBI · Biopython</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-brain"></i> Machine Learning</div>
+      <div class="skill-item"><span class="skill-dot"></span>TensorFlow · Keras</div>
+      <div class="skill-item"><span class="skill-dot"></span>Scikit-learn</div>
+      <div class="skill-item"><span class="skill-dot"></span>CNNs · Supervised & Unsupervised</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-chart-bar"></i> Data & Visualisation</div>
+      <div class="skill-item"><span class="skill-dot"></span>Pandas · NumPy</div>
+      <div class="skill-item"><span class="skill-dot"></span>Matplotlib</div>
+      <div class="skill-item"><span class="skill-dot"></span>Streamlit</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><i class="ti ti-flask"></i> Wet Lab</div>
+      <div class="skill-item"><span class="skill-dot"></span>PCR · Gel Electrophoresis</div>
+      <div class="skill-item"><span class="skill-dot"></span>Chromatography</div>
+      <div class="skill-item"><span class="skill-dot"></span>Cell Culture · Aseptic Technique</div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+  <div class="section-header">
+    <div class="section-tag">Learning</div>
+    <div class="section-title">Certifications</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon cert-jhu"><i class="ti ti-dna-2"></i></div>
+      <div>
+        <div class="cert-title">Genomic Data Science Specialization</div>
+        <div class="cert-issuer">Johns Hopkins University, Coursera · 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon cert-stanford"><i class="ti ti-brain"></i></div>
+      <div>
+        <div class="cert-title">Machine Learning Specialization</div>
+        <div class="cert-issuer">Stanford & DeepLearning.AI, Coursera · 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon cert-dlai"><i class="ti ti-heart-rate-monitor"></i></div>
+      <div>
+        <div class="cert-title">AI for Medicine Specialization</div>
+        <div class="cert-issuer">DeepLearning.AI, Coursera · 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon cert-jhu"><i class="ti ti-math"></i></div>
+      <div>
+        <div class="cert-title">Linear Algebra for Machine Learning</div>
+        <div class="cert-issuer">DeepLearning.AI, Coursera · 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section id="achievements" style="background:var(--navy2);padding-top:5rem;padding-bottom:5rem">
+  <div style="max-width:1100px;margin:0 auto;padding:0 2rem">
+  <div class="section-header">
+    <div class="section-tag">Highlights</div>
+    <div class="section-title">Achievements</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-icon">🏆</div>
+      <div class="ach-title">GATE BT 2026 — AIR 643</div>
+      <div class="ach-desc">Qualified GATE Biotechnology with Score 531 and All-India Rank 643 (General Category) out of ~15,000 candidates nationwide.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🤖</div>
+      <div class="ach-title">Live AI Clinical Tool</div>
+      <div class="ach-desc">Deployed a publicly accessible AI-powered lung cancer detection system from CT scans, achieving ~98% accuracy — available online via Streamlit.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">💯</div>
+      <div class="ach-title">100/100 in Mathematics I</div>
+      <div class="ach-desc">Scored a perfect 100 in Mathematics I (Year 1) covering calculus, linear algebra, and differential equations — foundational to current ML and bioinformatics work.</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section id="leadership">
+  <div class="section-header">
+    <div class="section-tag">Beyond Academics</div>
+    <div class="section-title">Leadership & Activities</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="lead-grid">
+    <div class="lead-card">
+      <div class="lead-icon"><i class="ti ti-trophy"></i></div>
+      <div class="lead-title">Kabaddi Team Captain</div>
+      <div class="lead-desc">Led college Kabaddi team strategy and coordination across inter-college competitions.</div>
+    </div>
+    <div class="lead-card">
+      <div class="lead-icon"><i class="ti ti-calendar-event"></i></div>
+      <div class="lead-title">Event Manager</div>
+      <div class="lead-desc">Coordinated logistics for 500+ participants across 10 concurrent sporting events in Hostel Championship (2 years).</div>
+    </div>
+    <div class="lead-card">
+      <div class="lead-icon"><i class="ti ti-chess"></i></div>
+      <div class="lead-title">Competitive Chess</div>
+      <div class="lead-desc">Rated player with Elo ~1600, demonstrating analytical reasoning and strategic decision-making under time constraints.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">Let's Connect</div>
+    <div class="section-title">Get In Touch</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <p class="contact-desc">I'm open to research collaborations, project studentships, and opportunities in computational genomics and AI-driven healthcare. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:jatindahiya1105@gmail.com" class="contact-btn"><i class="ti ti-mail"></i> jatindahiya1105@gmail.com</a>
+      <a href="https://linkedin.com/in/jatindahiya11" target="_blank" class="contact-btn"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/jatindahiya1105-lang" target="_blank" class="contact-btn"><i class="ti ti-brand-github"></i> GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Jatin Dahiya · Designed with precision</p>
+</footer>
+
+</body>
+</html>
